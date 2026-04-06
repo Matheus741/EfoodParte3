@@ -1,7 +1,7 @@
 import { useState, FormEvent, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { RootState } from '../../store'
-import { removeItem, clearCart } from '../../store/reducers/cart'
+import { removeItem } from '../../store/reducers/cart'
 import lixeira from '../../assets/images/lixeira.svg'
 
 import {
