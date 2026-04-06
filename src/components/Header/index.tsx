@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useSelector } from 'react-redux'
+import { RootState } from '../../store'
 import { Container, Inner, LeftLink, CenterLogo, RightCart } from './styles'
 import logo from '../../assets/images/logo.svg'
 import Checkout from '../Checkout'
-import { useCart } from '../../context/CartContext'
 
 const Header = () => {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false)
-  const { items } = useCart()
+  const { items } = useSelector((state: RootState) => state.cart)
   const location = useLocation()
   const isHome = location.pathname === '/'
 

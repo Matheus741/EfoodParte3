@@ -1,14 +1,18 @@
 import { useState } from 'react'
-import { Dish } from '../../context/CartContext'
 import DishModal from '../DishModal'
 import { Card, Image, Title, Description, Button } from './styles'
 
-type DishWithPortion = Dish & {
+type Dish = {
+  id: number
+  nome: string
+  descricao: string
+  foto: string
+  preco: number
   porcao: string
 }
 
 type Props = {
-  dish: DishWithPortion
+  dish: Dish
 }
 
 const DishCard = ({ dish }: Props) => {

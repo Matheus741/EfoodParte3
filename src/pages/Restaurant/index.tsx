@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { useSelector, useDispatch } from 'react-redux'
+import { RootState } from '../../store'
+import { openCart, closeCart } from '../../store/reducers/cart'
 
 import Footer from '../../components/Footer'
 import DishCard from '../../components/DishCard'
 import Checkout from '../../components/Checkout'
-import { Dish, useCart } from '../../context/CartContext'
 
 import {
   Banner,
@@ -22,6 +24,15 @@ import {
 
 import logoImg from '../../assets/images/logo.svg'
 
+type Dish = {
+  id: number
+  nome: string
+  descricao: string
+  foto: string
+  preco: number
+  quantidade: number
+}
+
 type RestaurantData = {
   id: number
   titulo: string
@@ -32,7 +43,8 @@ type RestaurantData = {
 
 const Restaurant = () => {
   const { id } = useParams()
-  const { items, isOpen, closeCart, openCart } = useCart()
+  const dispatch = useDispatch()
+  const { items, isOpen } = useSelector((state: RootState) => state.cart)
 
   const [restaurants, setRestaurants] = useState<RestaurantData[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -49,7 +61,7 @@ const Restaurant = () => {
 
         const data = (await response.json()) as RestaurantData[]
         setRestaurants(data)
-      } catch (error) {
+      } catch {
         setHasError(true)
       } finally {
         setIsLoading(false)
@@ -72,7 +84,7 @@ const Restaurant = () => {
             Restaurantes
           </LinkHeader>
           <Logo src={logoImg} alt="efood" />
-          <LinkHeader as="button" type="button" onClick={openCart}>
+          <LinkHeader as="button" type="button" onClick={() => dispatch(openCart())}>
             {items.length} produto(s) no carrinho
           </LinkHeader>
         </HeaderContent>
@@ -106,7 +118,7 @@ const Restaurant = () => {
       )}
 
       <Footer />
-      <Checkout isOpen={isOpen} onClose={closeCart} />
+      <Checkout isOpen={isOpen} onClose={() => dispatch(closeCart())} />
     </>
   )
 }

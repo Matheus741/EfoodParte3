@@ -1,5 +1,7 @@
 import { useState, FormEvent, useEffect } from 'react'
-import { useCart } from '../../context/CartContext'
+import { useSelector, useDispatch } from 'react-redux'
+import { RootState } from '../../store'
+import { removeItem, clearCart } from '../../store/reducers/cart'
 import lixeira from '../../assets/images/lixeira.svg'
 
 import {
@@ -30,7 +32,9 @@ type Props = {
 }
 
 const Checkout = ({ isOpen, onClose }: Props) => {
-  const { items, removeItem, clearCart } = useCart()
+  const dispatch = useDispatch()
+  const { items } = useSelector((state: RootState) => state.cart)
+
   const [step, setStep] = useState<'cart' | 'delivery' | 'payment' | 'success'>('cart')
 
   useEffect(() => {
@@ -41,7 +45,10 @@ const Checkout = ({ isOpen, onClose }: Props) => {
 
   if (!isOpen) return null
 
-  const totalValue = items.reduce((acc, item) => acc + item.preco, 0)
+  const totalValue = items.reduce(
+    (acc, item) => acc + item.preco * item.quantidade,
+    0
+  )
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('pt-BR', {
@@ -57,7 +64,6 @@ const Checkout = ({ isOpen, onClose }: Props) => {
   }
 
   const handleClose = () => {
-    clearCart()
     setStep('cart')
     onClose()
   }
@@ -78,7 +84,7 @@ const Checkout = ({ isOpen, onClose }: Props) => {
                         <ItemTitle>{item.nome}</ItemTitle>
                         <ItemPrice>{formatPrice(item.preco)}</ItemPrice>
                       </ItemInfo>
-                      <RemoveButton type="button" onClick={() => removeItem(item.id)}>
+                      <RemoveButton type="button" onClick={() => dispatch(removeItem(item.id))}>
                         <img src={lixeira} alt="Remover" />
                       </RemoveButton>
                     </Item>

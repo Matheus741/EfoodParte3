@@ -1,4 +1,5 @@
-import { useCart } from '../../context/CartContext'
+import { useDispatch } from 'react-redux'
+import { addItem } from '../../store/reducers/cart'
 import closeBtn from '../../assets/images/close.svg'
 import { Overlay, Modal, Image, Content, Title, Description, PortionText, Button, CloseIcon } from './styles'
 
@@ -12,16 +13,16 @@ type Props = {
 }
 
 const DishModal = ({ title, description, portion, image, price, onClose }: Props) => {
-  const { addItem } = useCart()
+  const dispatch = useDispatch()
 
   const handleAddToCart = () => {
-    addItem({
+    dispatch(addItem({
       id: Math.random(),
       nome: title,
       descricao: description,
       foto: image,
       preco: price
-    })
+    }))
     onClose()
   }
 
